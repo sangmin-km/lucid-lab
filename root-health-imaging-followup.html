@@ -344,7 +344,8 @@
 <script>
   (function () {
     var base = 'https://lucidsmc.goatcounter.com/counter/TOTAL.json';
-    var today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(new Date());
+    // GoatCounter reads "start" as a UTC date, so "today" resets at 09:00 KST.
+    var today = new Date().toISOString().slice(0, 10);
     function show(url, id) {
       var el = document.getElementById(id);
       if (!el || !window.fetch) return;
