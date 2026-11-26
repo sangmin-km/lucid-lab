@@ -738,6 +738,16 @@ h6 {
   margin-bottom: 0;
 }
 
+.footer .visitor-count {
+  margin-bottom: 8px;
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+.footer .visitor-count .visitor-sep {
+  margin: 0 6px;
+}
+
 .footer .credits {
   margin-top: 8px;
   font-size: 13px;

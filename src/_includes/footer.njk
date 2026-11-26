@@ -20,6 +20,14 @@
     </div>
   </div>
   <div class="container copyright text-center mt-4">
+    {% if site.goatcounter %}
+    <p class="visitor-count" aria-live="polite">
+      <i class="bi bi-people" aria-hidden="true"></i>
+      Today <strong id="visitor-today">-</strong>
+      <span class="visitor-sep" aria-hidden="true">&middot;</span>
+      Total <strong id="visitor-total">-</strong>
+    </p>
+    {% endif %}
     <p>© <span>Copyright</span> <strong class="px-1 sitename">{{ site.name }}</strong> <span>All Rights Reserved</span></p>
     <div class="credits">
       Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>

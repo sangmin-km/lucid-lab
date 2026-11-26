@@ -5,3 +5,22 @@
 <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
 <script src="assets/vendor/aos/aos.js"></script>
 <script src="assets/js/main.js"></script>
+{% if site.goatcounter %}
+<script data-goatcounter="https://{{ site.goatcounter }}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+  (function () {
+    var base = 'https://{{ site.goatcounter }}.goatcounter.com/counter/TOTAL.json';
+    var today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(new Date());
+    function show(url, id) {
+      var el = document.getElementById(id);
+      if (!el || !window.fetch) return;
+      fetch(url)
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) { if (d && d.count != null) el.textContent = d.count; })
+        .catch(function () {});
+    }
+    show(base, 'visitor-total');
+    show(base + '?start=' + today, 'visitor-today');
+  })();
+</script>
+{% endif %}

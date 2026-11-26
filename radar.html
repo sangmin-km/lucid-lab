@@ -212,6 +212,14 @@
     </div>
   </div>
   <div class="container copyright text-center mt-4">
+    
+    <p class="visitor-count" aria-live="polite">
+      <i class="bi bi-people" aria-hidden="true"></i>
+      Today <strong id="visitor-today">-</strong>
+      <span class="visitor-sep" aria-hidden="true">&middot;</span>
+      Total <strong id="visitor-total">-</strong>
+    </p>
+    
     <p>© <span>Copyright</span> <strong class="px-1 sitename">LUCID</strong> <span>All Rights Reserved</span></p>
     <div class="credits">
       Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>
@@ -227,6 +235,25 @@
 <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
 <script src="assets/vendor/aos/aos.js"></script>
 <script src="assets/js/main.js"></script>
+
+<script data-goatcounter="https://lucidsmc.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+  (function () {
+    var base = 'https://lucidsmc.goatcounter.com/counter/TOTAL.json';
+    var today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(new Date());
+    function show(url, id) {
+      var el = document.getElementById(id);
+      if (!el || !window.fetch) return;
+      fetch(url)
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) { if (d && d.count != null) el.textContent = d.count; })
+        .catch(function () {});
+    }
+    show(base, 'visitor-total');
+    show(base + '?start=' + today, 'visitor-today');
+  })();
+</script>
+
 
 
 </body>
