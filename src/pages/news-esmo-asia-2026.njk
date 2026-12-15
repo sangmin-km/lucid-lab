@@ -13,7 +13,10 @@
   Posters shown under the award. Put image files in assets/img/ and list them here, e.g.
   { "src": "assets/img/esmo-asia-2026-poster-1.png", "alt": "Poster 1" }
 #}
-{% set posters = [] %}
+{% set posters = [
+  { "src": "assets/img/esmo-asia-2026-poster-her2.png", "alt": "596P poster: Efficacy of HER2-Directed Therapy in Salivary Gland Tumors", "caption": "596P – Efficacy of HER2-Directed Therapy in Salivary Gland Tumors: Comparable Overall Survival Across HER2-Low and HER2-High Disease (Best Poster Award)" },
+  { "src": "assets/img/esmo-asia-2026-poster-radar.png", "alt": "982P poster: RADAR-EGFR", "caption": "982P – RADAR-EGFR: An Artificial Intelligence-powered Longitudinal Prediction Model for Survival Outcomes in Advanced EGFR-mutant NSCLC Receiving EGFR-TKI Therapy" }
+] %}
 <main class="main">
   <article class="news-detail">
     <div class="container">
@@ -36,13 +39,14 @@
       </figure>
 
       {% if posters.length %}
-      <h2 class="news-detail-subtitle">Poster</h2>
+      <h2 class="news-detail-subtitle">Posters</h2>
       <div class="news-detail-posters">
         {% for poster in posters %}
         <figure class="news-detail-figure">
           <a href="{{ poster.src }}" target="_blank" rel="noopener noreferrer">
             <img src="{{ poster.src }}" alt="{{ poster.alt }}" loading="lazy">
           </a>
+          <figcaption>{{ poster.caption }}</figcaption>
         </figure>
         {% endfor %}
       </div>
