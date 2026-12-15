@@ -1,0 +1,54 @@
+{% extends "_includes/base.njk" %}
+{% block htmlOpen %}<html lang="ko">{% endblock %}
+{% block head %}
+<title>ESMO Asia 2026 Best Poster Award | LUCID</title>
+<meta name="description" content="정현애 교수, ESMO Asia 2026 Best Poster Award 수상">
+{% endblock %}
+{% block styles %}
+<link href="assets/css/pages/news-detail.css" rel="stylesheet">
+{% endblock %}
+{% block bodyOpen %}<body>{% endblock %}
+{% block content %}
+{#
+  Posters shown under the award. Put image files in assets/img/ and list them here, e.g.
+  { "src": "assets/img/esmo-asia-2026-poster-1.png", "alt": "Poster 1" }
+#}
+{% set posters = [] %}
+<main class="main">
+  <article class="news-detail">
+    <div class="container">
+
+      <a href="index.html#news" class="news-back"><i class="bi bi-arrow-left" aria-hidden="true"></i> NEWS</a>
+
+      <h1 class="news-detail-title">정현애 교수, ESMO Asia 2026 Best Poster Award 수상</h1>
+      <p class="news-detail-date">2026-12-06</p>
+      <hr class="news-detail-line">
+
+      <p class="news-detail-text">
+        정현애 교수가 ESMO Asia Congress 2026(싱가포르, 12월 4–6일)에서 침샘종양의 HER2 표적치료 효과를 분석한 포스터
+        “Efficacy of HER2-directed therapy in salivary gland tumors: Comparable overall survival across HER2-low and HER2-high disease”(FPN 596P)로
+        Head and neck cancer, excluding thyroid 부문 Best Poster Award를 수상했다.
+      </p>
+
+      <figure class="news-detail-figure">
+        <img src="assets/img/news-esmo-asia-2026.png" alt="ESMO Asia Congress 2026 Best Poster Award certificate">
+        <figcaption>Best Poster Award certificate</figcaption>
+      </figure>
+
+      {% if posters.length %}
+      <h2 class="news-detail-subtitle">Poster</h2>
+      <div class="news-detail-posters">
+        {% for poster in posters %}
+        <figure class="news-detail-figure">
+          <a href="{{ poster.src }}" target="_blank" rel="noopener noreferrer">
+            <img src="{{ poster.src }}" alt="{{ poster.alt }}" loading="lazy">
+          </a>
+        </figure>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+    </div>
+  </article>
+</main>
+{% endblock %}
