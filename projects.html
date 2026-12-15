@@ -373,20 +373,41 @@
 <script src="assets/vendor/aos/aos.js"></script>
 <script src="assets/js/main.js"></script>
 
-<script data-goatcounter="https://lucidsmc.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script id="goatcounter-script" data-goatcounter="https://lucidsmc.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>
   (function () {
-    var base = 'https://lucidsmc.goatcounter.com/counter/TOTAL.json';
+    // Every page view is still recorded per page for the GoatCounter dashboard.
+    // The footer numbers count site visits instead: one "site-visit" event per browser per day.
+    var visitPath = 'site-visit';
+    var base = 'https://lucidsmc.goatcounter.com/counter/' + visitPath + '.json';
     // GoatCounter reads dates as UTC, so "today" resets at 09:00 KST.
     // "end" must be given explicitly (tomorrow); without it, start=today returns 0.
     var now = Date.now();
     var today = new Date(now).toISOString().slice(0, 10);
     var tomorrow = new Date(now + 86400000).toISOString().slice(0, 10);
+    var storageKey = 'lucid-site-visit-day';
+
+    function sendVisit() {
+      try { if (localStorage.getItem(storageKey) === today) return; } catch (e) {}
+      if (!window.goatcounter || !window.goatcounter.count) return;
+      window.goatcounter.count({ path: visitPath, title: 'Site visit', event: true });
+      try { localStorage.setItem(storageKey, today); } catch (e) {}
+    }
+    if (window.goatcounter && window.goatcounter.count) {
+      sendVisit();
+    } else {
+      var gc = document.getElementById('goatcounter-script');
+      if (gc) gc.addEventListener('load', sendVisit);
+    }
+
     function show(url, id) {
       var el = document.getElementById(id);
       if (!el || !window.fetch) return;
       fetch(url)
-        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (r) {
+          if (r.status === 404) return { count: '0' }; // no site visits recorded yet
+          return r.ok ? r.json() : null;
+        })
         .then(function (d) { if (d && d.count != null) el.textContent = d.count; })
         .catch(function () {});
     }
