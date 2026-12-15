@@ -134,6 +134,20 @@
   color: #777;
 }
 
+.news-list {
+  display: grid;
+  gap: 28px;
+  max-width: 900px;
+}
+
+.news-image-wrap--contain {
+  background: #f7f7f7;
+}
+
+.news-image-wrap--contain .news-image {
+  object-fit: contain;
+}
+
 .news-link {
   display: block;
   text-decoration: none;
