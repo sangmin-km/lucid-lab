@@ -7903,20 +7903,21 @@
 <script>
   (function () {
     // Every page view is still recorded per page for the GoatCounter dashboard.
-    // The footer numbers count site visits instead: one "site-visit" event per browser per day.
-    var visitPath = 'site-visit';
-    var base = 'https://lucidsmc.goatcounter.com/counter/' + visitPath + '.json';
+    // The footer numbers count site visits instead: one "/site-visit" hit per browser per day.
+    // It is sent as a page view, not an event: the counter API returns 0 for events.
+    var visitPath = '/site-visit';
+    var base = 'https://lucidsmc.goatcounter.com/counter/' + encodeURIComponent(visitPath) + '.json';
     // GoatCounter reads dates as UTC, so "today" resets at 09:00 KST.
     // "end" must be given explicitly (tomorrow); without it, start=today returns 0.
     var now = Date.now();
     var today = new Date(now).toISOString().slice(0, 10);
     var tomorrow = new Date(now + 86400000).toISOString().slice(0, 10);
-    var storageKey = 'lucid-site-visit-day';
+    var storageKey = 'lucid-site-visit-day-v2';
 
     function sendVisit() {
       try { if (localStorage.getItem(storageKey) === today) return; } catch (e) {}
       if (!window.goatcounter || !window.goatcounter.count) return;
-      window.goatcounter.count({ path: visitPath, title: 'Site visit', event: true });
+      window.goatcounter.count({ path: visitPath, title: 'Site visit' });
       try { localStorage.setItem(storageKey, today); } catch (e) {}
     }
     if (window.goatcounter && window.goatcounter.count) {
