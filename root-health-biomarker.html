@@ -370,8 +370,11 @@
 <script>
   (function () {
     var base = 'https://lucidsmc.goatcounter.com/counter/TOTAL.json';
-    // GoatCounter reads "start" as a UTC date, so "today" resets at 09:00 KST.
-    var today = new Date().toISOString().slice(0, 10);
+    // GoatCounter reads dates as UTC, so "today" resets at 09:00 KST.
+    // "end" must be given explicitly (tomorrow); without it, start=today returns 0.
+    var now = Date.now();
+    var today = new Date(now).toISOString().slice(0, 10);
+    var tomorrow = new Date(now + 86400000).toISOString().slice(0, 10);
     function show(url, id) {
       var el = document.getElementById(id);
       if (!el || !window.fetch) return;
@@ -381,7 +384,7 @@
         .catch(function () {});
     }
     show(base, 'visitor-total');
-    show(base + '?start=' + today, 'visitor-today');
+    show(base + '?start=' + today + '&end=' + tomorrow, 'visitor-today');
   })();
 </script>
 
